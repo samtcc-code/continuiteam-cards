@@ -1,0 +1,67 @@
+/* Shared styles for /join and /team (the card page keeps its own copy) */
+:root {
+  --navy: #0C0A3E; --purple: #7B1E7A; --rose: #B33F62; --coral: #F9564F; --gold: #F3C677;
+  --lavender: #F4F2FA; --border: #E6E4EE; --muted: #6E7085; --white: #FFFFFF;
+  --grad-b: linear-gradient(135deg, #1E1785 0%, #7B1E7A 100%);
+  --rainbow-line: linear-gradient(90deg, transparent, hsl(243 50% 45%), hsl(301 50% 45%), hsl(344 48% 50%), hsl(3 80% 58%), hsl(39 80% 62%), transparent);
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+::selection { background: hsl(344 50% 60% / 0.2); }
+body {
+  font-family: var(--sans); color: var(--navy); -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, #FFFFFF 0%, hsl(301 30% 96%) 35%, hsl(344 35% 95%) 65%, hsl(39 45% 93%) 100%);
+  background-attachment: fixed; min-height: 100vh;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+}
+.page { max-width: 640px; margin: 0 auto; }
+.panel {
+  background: var(--white); border: 1px solid var(--border); border-radius: 24px;
+  padding: 24px; margin-top: 16px; box-shadow: 0 20px 60px -30px rgba(12,10,62,.18);
+}
+.hero {
+  position: relative; height: 140px; border-radius: 24px 24px 0 0; overflow: hidden;
+  background: linear-gradient(135deg, hsl(243 40% 88%), hsl(301 40% 88%) 40%, hsl(344 50% 89%) 70%, hsl(39 70% 88%));
+}
+.hero img.bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero .logo {
+  position: absolute; top: 16px; left: 18px; background: rgba(255,255,255,.92);
+  border-radius: 999px; padding: 9px 16px; display: flex;
+}
+.hero .logo img { height: 24px; width: auto; display: block; }
+.panel.top { margin-top: 0; padding: 0; overflow: hidden; }
+.panel.top .inner { padding: 24px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -.01em; }
+h1 em, h2 em { font-style: italic; color: var(--coral); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; margin-bottom: 10px; }
+h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+p { line-height: 1.55; }
+.sub { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.rule { height: 2px; background: var(--rainbow-line); margin: 20px 0; border: 0; opacity: .85; }
+a { color: var(--purple); }
+
+label { display: block; font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+label .opt { font-weight: 400; color: var(--muted); }
+input[type=text], input[type=email], input[type=tel], input[type=url], textarea {
+  width: 100%; font: 500 16px var(--sans); color: var(--navy); padding: 12px 16px;
+  border: 1.5px solid var(--border); border-radius: 14px; background: #fff; outline: 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus { border-color: hsl(260 60% 65%); box-shadow: 0 0 0 4px hsl(260 60% 65% / .18); }
+textarea { min-height: 96px; resize: vertical; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer;
+  border-radius: 999px; background: var(--grad-b); color: #fff; font: 700 15px var(--sans);
+  padding: 14px 22px; text-decoration: none; transition: filter .2s, box-shadow .2s, transform .15s;
+}
+.btn:hover { filter: saturate(1.15) brightness(1.05); box-shadow: 0 8px 28px hsl(280 60% 35% / .28); }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.btn.ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+.btn.ghost:hover { box-shadow: none; border-color: var(--purple); }
+.btn.small { padding: 9px 14px; font-size: 13.5px; }
+.err { color: var(--coral); font-size: 14px; margin-top: 10px; display: none; }
+.hp { position: absolute; left: -9999px; }
+.muted { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
