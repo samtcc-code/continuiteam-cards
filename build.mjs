@@ -54,14 +54,14 @@ function vcard(p) {
   ].filter(Boolean).map(fold).join("\r\n") + "\r\n";
 }
 
-// ---- card page: the full card, minus the parts that need a server ----
+// ---- card page: the full card; "leave your email" posts to the sheet's Apps Script (Leads tab + email) ----
+const LEAD_URL = "https://script.google.com/macros/s/AKfycbyv1mideDjDA0sxnG-vOSaBch2oqplKLWfUW7DnmHUSjfexv2KA5BQnt0GgJ7PBR0wg/exec";
 let tpl = fs.readFileSync("card.template.html", "utf8");
 const must = (re, rep, what) => { if (!re.test(tpl)) throw new Error("template changed: " + what); tpl = tpl.replace(re, rep); };
-must(/(<div class="found">\s*)<section>[\s\S]*?<\/section>\s*(<section class="or">)/, "$1$2", "capture section");
-must(/<h3>Want to keep the ball in[\s\S]*?<\/h3>/, "<h3>Here's how to reach me.</h3>", "or heading");
+must(/<!-- Netlify Forms[^>]*-->\s*/, "", "netlify comment");
+must(/<form name="card-leads" method="POST" action="\/card.html" data-netlify="true" netlify-honeypot="company_url" id="leadForm">\s*<input type="hidden" name="form-name" value="card-leads" \/>/,
+  '<form name="card-leads" id="leadForm">', "form tag");
 must(/function track\(event\) \{[\s\S]*?\n  \}\n/, "function track() {}\n", "track()");
-must(/\s*\$\("firstName"\)\.textContent = first;\s*\$\("thanksName"\)\.textContent = first;/, "", "firstName lines");
-must(/\s*\$\("fPerson"\)[\s\S]*?\$\("fSource"\)\.value = source;/, "", "form fields");
 must(/\$\("saveLink"\)\.href = `[^`]*`;/, '$("saveLink").href = `/${p.slug}/contact.vcf`;', "saveLink");
 must(/async function load\(\) \{[\s\S]*?\n  \}\n  load\(\);/,
   `function load() {
@@ -69,8 +69,14 @@ must(/async function load\(\) \{[\s\S]*?\n  \}\n  load\(\);/,
     document.body.classList.remove("loading");
   }
   load();`, "load()");
-// drop the lead-form submit handler (the form no longer exists)
-must(/\n  const form = \$\("leadForm"\);[\s\S]*?\n  \}\);\n/, "\n", "lead form handler");
+must(/const res = await fetch\("\/card\.html", \{[\s\S]*?\n      \}\);\n      if \(!res\.ok\) throw new Error\(res\.status\);/,
+  `const d = Object.fromEntries(new FormData(form));
+      await fetch(${JSON.stringify(LEAD_URL)}, {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "lead", slug, email: d.email, met_at: metAt, source, company_url: d.company_url || "" })
+      });`, "form submit");
+must(/\s*\/\/ also lands on the member's dashboard[^\n]*\n\s*fetch\("\/\.netlify\/functions\/lead"[\s\S]*?\.catch\(\(\) => \{\}\);/, "", "dashboard lead call");
+if (tpl.includes(".netlify")) throw new Error("netlify reference left in template");
 
 const page = (p) => tpl.replace("<script>", `<script>window.PERSON = ${JSON.stringify(p).replace(/</g, "\\u003c")};</script>\n<script>`);
 
