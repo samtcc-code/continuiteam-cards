@@ -245,7 +245,7 @@
       <div class="found">
         <section>
           <h2>Leave your email and we'll take it from here.</h2>
-          <p class="sub">No forms or second steps. <span id="firstName">I</span>'ll reach out personally.</p>
+          <p class="sub">No forms or second steps. Someone will reach out personally.</p>
 
           <div class="capture" id="capture">
             <!-- Netlify Forms picks this up on deploy. Every entry says whose card it came from. -->
@@ -265,7 +265,7 @@
             </form>
             <div class="thanks" role="status" aria-live="polite">
               <div class="big">Got it. The ball's in <em>our</em> court.</div>
-              <p>You'll hear from <span id="thanksName">me</span> soon.</p>
+              <p>You'll hear from us soon.</p>
             </div>
           </div>
         </section>
@@ -344,8 +344,6 @@
     $("pName").textContent = p.name;
     $("pTitle").textContent = p.title;
     $("pCompany").textContent = p.company;
-    $("firstName").textContent = first;
-    $("thanksName").textContent = first;
     $("initials").textContent = p.name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
     const photo = $("photo");
