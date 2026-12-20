@@ -1,1 +1,202 @@
-[{"slug":"sam_gardner","status":"active","name":"Sam Gardner","title":"Founder & CEO","company":"The Continuity Co.","email":"sam@thecontinuity.co","phone":"+19176501927","whatsapp":"","linkedin":"https://www.linkedin.com/in/hellosamgardner/","photo_url":""}]
+[
+ {
+  "slug": "sam_gardner",
+  "status": "active",
+  "name": "Sam Gardner",
+  "title": "Founder & CEO",
+  "company": "The Continuity Co.",
+  "email": "sam@thecontinuity.co",
+  "phone": "+19176501927",
+  "linkedin": "https://www.linkedin.com/in/hellosamgardner/",
+  "photo_url": ""
+ },
+ {
+  "name": "Alessandra Henderson",
+  "email": "acphenderson@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/alessandrahenderson/",
+  "slug": "alessandra_henderson",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Amanda Hofman",
+  "email": "amandahofman@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/amandagoldfinehofman/",
+  "slug": "amanda_hofman",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Ann Wehren",
+  "email": "ann@in-seam.com",
+  "linkedin": "https://www.linkedin.com/in/ann-wehren-a637445/",
+  "slug": "ann_wehren",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Beth Heyer",
+  "email": "beth@bethheyer.com",
+  "linkedin": "https://www.linkedin.com/in/bethheyer/",
+  "slug": "beth_heyer",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Chelsie Lee Drazan",
+  "email": "chelsieleedrazan@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/chelsieannlee/",
+  "slug": "chelsie_lee_drazan",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Elizabeth Kidder",
+  "email": "liz.a.kidder@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/elizabeth-kidder-64320022/",
+  "slug": "elizabeth_kidder",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Hank Olken",
+  "email": "hank@theverdanthorde.com",
+  "linkedin": "https://www.linkedin.com/in/hank-olken/",
+  "slug": "hank_olken",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Janice Omadeke",
+  "email": "janice.omadeke@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/janiceomadeke/",
+  "slug": "janice_omadeke",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Jennie Yang",
+  "email": "jennie@zula.group",
+  "linkedin": "https://www.linkedin.com/in/jennieyang/",
+  "slug": "jennie_yang",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Jessie Catana",
+  "email": "jessiecatana@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/jcatanaoperationsmanager/",
+  "slug": "jessie_catana",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Julie Stuecken",
+  "email": "juliestuecken@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/juliestuecken/",
+  "slug": "julie_stuecken",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Kim Jolasun",
+  "email": "kim@villie.com",
+  "linkedin": "https://www.linkedin.com/in/kimjolasun/",
+  "slug": "kim_jolasun",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Kt McBratney",
+  "email": "kt.mcbratney@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/ktmcbratney/",
+  "slug": "kt_mcbratney",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Lauren Gregor",
+  "email": "lauren@laurengregor.com",
+  "linkedin": "https://www.linkedin.com/in/laurengregor/",
+  "slug": "lauren_gregor",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Maya Enista Smith",
+  "email": "mayabesmith@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/maya-enista-smith/",
+  "slug": "maya_enista_smith",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Meryl Toporoff",
+  "email": "merylg12@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/meryltoporoff/",
+  "slug": "meryl_toporoff",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Ryan Wilkoff",
+  "email": "rwilkoff@forever-flight.com",
+  "linkedin": "https://www.linkedin.com/in/ryan-wilkoff2020/",
+  "slug": "ryan_wilkoff",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Sheila Pande",
+  "email": "pande.sheila@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/sheilapande/",
+  "slug": "sheila_pande",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Stephanie Koch",
+  "email": "stephanie@flourishadvisory.com",
+  "linkedin": "https://www.linkedin.com/in/stephaniefkoch/",
+  "slug": "stephanie_koch",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Stephen John Zimmerman Jr",
+  "email": "john@2r-partners.com",
+  "linkedin": "https://www.linkedin.com/in/sjzimmermanjr/",
+  "slug": "stephen_john_zimmerman_jr",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ },
+ {
+  "name": "Suelin Chen",
+  "email": "suelin@emergentpartnersllc.com",
+  "linkedin": "https://www.linkedin.com/in/suelinchen/",
+  "slug": "suelin_chen",
+  "status": "active",
+  "title": "Partner",
+  "company": "The Continuity Co."
+ }
+]
