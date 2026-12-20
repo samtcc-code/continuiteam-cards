@@ -54,27 +54,51 @@ function vcard(p) {
   ].filter(Boolean).map(fold).join("\r\n") + "\r\n";
 }
 
-// ---- card page: the full card; "leave your email" posts to the sheet's Apps Script (Leads tab + email) ----
-const LEAD_URL = "https://script.google.com/macros/s/AKfycbyv1mideDjDA0sxnG-vOSaBch2oqplKLWfUW7DnmHUSjfexv2KA5BQnt0GgJ7PBR0wg/exec";
+// ---- card page: the full card. Visits, taps, scans and clicks are counted in
+// Supabase; "leave your email" becomes a lead in the partner portal and emails
+// the team (Edge Function card-lead). The key is Supabase's public key: it can
+// only call card_event(), which ignores anything but known cards and actions.
+const SUPABASE = "https://krbglpzujzxyezwowwnn.supabase.co";
+const PUBLIC_KEY = "sb_publishable_u2JyhP-jJtBaCrELPgkMjQ_AsUwULH9";
+const LEAD_URL = `${SUPABASE}/functions/v1/card-lead`;
 let tpl = fs.readFileSync("card.template.html", "utf8");
 const must = (re, rep, what) => { if (!re.test(tpl)) throw new Error("template changed: " + what); tpl = tpl.replace(re, rep); };
 must(/<!-- Netlify Forms[^>]*-->\s*/, "", "netlify comment");
 must(/<form name="card-leads" method="POST" action="\/card.html" data-netlify="true" netlify-honeypot="company_url" id="leadForm">\s*<input type="hidden" name="form-name" value="card-leads" \/>/,
   '<form name="card-leads" id="leadForm">', "form tag");
-must(/function track\(event\) \{[\s\S]*?\n  \}\n/, "function track() {}\n", "track()");
+must(/function track\(event\) \{[\s\S]*?\n  \}\n/, `function track(event) {
+    if (!slug) return;
+    try {
+      fetch(${JSON.stringify(SUPABASE + "/rest/v1/rpc/card_event")}, {
+        method: "POST", keepalive: true,
+        headers: { apikey: ${JSON.stringify(PUBLIC_KEY)}, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_slug: slug, p_kind: event, p_tag: metAt || null })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+`, "track()");
 must(/\$\("saveLink"\)\.href = `[^`]*`;/, '$("saveLink").href = `/${p.slug}/contact.vcf`;', "saveLink");
 must(/async function load\(\) \{[\s\S]*?\n  \}\n  load\(\);/,
   `function load() {
-    if (window.PERSON) render(window.PERSON); else document.body.classList.add("notfound");
+    if (window.PERSON) {
+      render(window.PERSON);
+      // One visit per browser session: QR codes add ?src=qr, tap cards ?src=nfc.
+      const kind = source === "qr" ? "scan" : source === "nfc" ? "tap" : "visit";
+      try {
+        const k = "seen:" + slug;
+        if (!sessionStorage.getItem(k)) { track(kind); sessionStorage.setItem(k, "1"); }
+      } catch (e) { track(kind); }
+    } else document.body.classList.add("notfound");
     document.body.classList.remove("loading");
   }
   load();`, "load()");
 must(/const res = await fetch\("\/card\.html", \{[\s\S]*?\n      \}\);\n      if \(!res\.ok\) throw new Error\(res\.status\);/,
   `const d = Object.fromEntries(new FormData(form));
-      await fetch(${JSON.stringify(LEAD_URL)}, {
-        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ action: "lead", slug, email: d.email, met_at: metAt, source, company_url: d.company_url || "" })
-      });`, "form submit");
+      const res = await fetch(${JSON.stringify(LEAD_URL)}, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, email: d.email, met_at: metAt, source, company_url: d.company_url || "" })
+      });
+      if (!res.ok) throw new Error(res.status);`, "form submit");
 must(/\s*\/\/ also lands on the member's dashboard[^\n]*\n\s*fetch\("\/\.netlify\/functions\/lead"[\s\S]*?\.catch\(\(\) => \{\}\);/, "", "dashboard lead call");
 if (tpl.includes(".netlify")) throw new Error("netlify reference left in template");
 
