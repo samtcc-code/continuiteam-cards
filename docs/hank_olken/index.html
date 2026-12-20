@@ -292,7 +292,7 @@
     </div>
   </main>
 
-<script>window.PERSON = {"slug":"hank_olken","name":"Hank Olken","title":"Partner","company":"The Continuity Co.","email":"hank+continuity@theverdanthorde.com","phone":"","whatsapp":"","linkedin":"https://www.linkedin.com/in/hank-olken/","photo":""};</script>
+<script>window.PERSON = {"slug":"hank_olken","name":"Hank Olken","title":"Partner","company":"The Continuity Co.","email":"hank@theverdanthorde.com","phone":"","whatsapp":"","linkedin":"https://www.linkedin.com/in/hank-olken/","photo":""};</script>
 <script>
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -329,8 +329,7 @@
     if (p.linkedin) $("liLink").href = p.linkedin; else hide($("liLink"));
 
     if (p.email) {
-      // with an event code, emails arrive as name+event@domain so they're easy to filter
-      const addr = metAt ? p.email.replace("@", (p.email.split("@")[0].includes("+") ? "-" : "+") + metAt + "@") : p.email;
+      const addr = p.email;
       $("emailLink").href = `mailto:${addr}?subject=${encodeURIComponent(`Hi ${first}, we just met`)}`;
     } else hide($("emailLink"));
   }

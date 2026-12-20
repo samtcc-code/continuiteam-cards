@@ -6,16 +6,12 @@ import path from "node:path";
 const [peopleFile = "people.json", OUT = "docs"] = process.argv.slice(2);
 const DOMAIN = "join.thecontinuity.co";
 const RESERVED = new Set(["join", "team", "stats", "login", "admin", "assets", "api", "card", "apply"]);
-const NO_PLUS = new Set(["yahoo.com", "ymail.com", "rocketmail.com", "aol.com"]);
 
 const cleanSlug = (s) => String(s || "").toLowerCase().trim().replace(/[^a-z0-9_-]/g, "").slice(0, 60);
 const cleanEmail = (s) => String(s || "").trim().toLowerCase();
 const digits = (p) => { let d = String(p || "").replace(/\D/g, ""); if (d.length === 10) d = "1" + d; return d; };
 function cardEmail(email, override) {
-  if (override) return cleanEmail(override);
-  const e = cleanEmail(email), [local, domain] = e.split("@");
-  if (!local || !domain || local.includes("+") || NO_PLUS.has(domain)) return e;
-  return `${local}+continuity@${domain}`;
+  return cleanEmail(override || email);
 }
 function photoUrl(u) {
   const s = String(u || "").trim();
