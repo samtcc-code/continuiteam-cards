@@ -1,0 +1,26 @@
+# Rebuilds the cards from Notion (via Supabase) every morning.
+# To rebuild now: GitHub → Actions → "Build cards" → Run workflow.
+name: Build cards
+on:
+  schedule:
+    - cron: "30 11 * * *"   # daily, 6:30am New York (after the Notion sync)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build-cards
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node fetch-cards.mjs
+      - run: node build.mjs cards.json docs
+      - name: Publish if anything changed
+        run: |
+          git add docs
+          if git diff --cached --quiet; then echo "No card changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update cards from Notion"
+          git push
